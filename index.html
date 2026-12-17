@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>steady</title>
+    <title>steady — Ambient sound</title>
     <meta
       name="description"
-      content="Continuous focus audio that runs entirely in your browser. Open source, no account, no install."
+      content="Ambient sound for studying and work, generated in your browser."
     />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./icon.svg" />
@@ -15,27 +15,39 @@
   </head>
   <body>
     <a class="skip" href="#main">Skip to player</a>
-
+    <header class="site-header">
+      <span class="wordmark">steady<span aria-hidden="true">.</span></span>
+      <a href="https://github.com/patrickt6/steady"
+        >Source code <span aria-hidden="true">↗</span></a
+      >
+    </header>
     <main id="main">
       <header class="masthead">
-        <h1>steady</h1>
-        <p class="tagline">Sound that stays the same, so you do not have to notice it.</p>
+        <h1>
+          Sound for studying<br />
+          and work.
+        </h1>
+        <p>Continuous ambient audio, generated in your browser.</p>
       </header>
 
-      <section class="player" aria-labelledby="player-heading">
-        <h2 id="player-heading" class="sr-only">Player</h2>
+      <section class="player" aria-label="Audio player">
+        <div class="soundscape">
+          <div id="orb-host" class="orb-host" aria-hidden="true">
+            <div class="halo halo-outer"></div>
+            <div class="halo halo-inner"></div>
+          </div>
+          <div class="transport">
+            <button id="play" class="play" type="button">
+              <span class="play-icon" aria-hidden="true"></span>
+              <span id="play-label">Play sound</span>
+            </button>
+            <p id="status" class="status" role="status">Ready</p>
+          </div>
+        </div>
 
-        <div id="orb-host" class="orb-host"></div>
-
-        <button id="play" class="btn btn-primary btn-play" type="button" aria-pressed="false">
-          <span id="play-label">Play</span>
-        </button>
-
-        <p id="status" class="status" role="status" aria-live="polite">Ready</p>
-
-        <div class="row">
-          <label class="field volume" for="master">
-            <span>Volume</span>
+        <div class="controls">
+          <div class="volume-row">
+            <label for="master">Volume</label>
             <input
               id="master"
               type="range"
@@ -45,38 +57,43 @@
               value="0.6"
               aria-describedby="master-hint"
             />
-          </label>
+            <output id="volume-value" for="master" aria-hidden="true">60%</output>
+            <span id="master-hint" class="sr-only"
+              >Start low and adjust to a comfortable level.</span
+            >
+          </div>
+          <fieldset class="presets">
+            <legend>Sound</legend>
+            <div id="preset-list" class="preset-list"></div>
+            <p id="preset-blurb" class="preset-blurb"></p>
+          </fieldset>
+          <div class="comparison" id="comparison" hidden>
+            <label for="modulation">Amplitude modulation <span id="modulation-rate"></span></label>
+            <input
+              id="modulation"
+              type="checkbox"
+              role="switch"
+              aria-describedby="comparison-hint"
+            />
+            <p id="comparison-hint">Switch the pulse on or off while the same sound plays.</p>
+          </div>
         </div>
-        <p id="master-hint" class="hint">
-          Pick the level that feels right to you. Output is capped so it cannot get painfully loud.
-        </p>
-      </section>
-
-      <section class="presets" aria-labelledby="presets-heading">
-        <h2 id="presets-heading">Presets</h2>
-        <div
-          id="preset-list"
-          class="preset-list"
-          role="radiogroup"
-          aria-labelledby="presets-heading"
-        ></div>
-        <p id="preset-blurb" class="preset-blurb" aria-live="polite"></p>
       </section>
 
       <footer class="footer">
-        <p>
-          Runs entirely on your device. Nothing is sent anywhere and there is nothing to sign up
-          for.
-        </p>
-        <p class="disclaimer">
-          Not a medical device and not a treatment. The research behind this is modest, mixed, and
-          summarised honestly in the README, including the parts that argue against it. If attention
-          is causing real problems in your life, talk to a clinician.
-        </p>
-        <p><a href="https://github.com/patrickt6/steady">Source code and the research notes</a></p>
+        <details>
+          <summary>About the sound and the science</summary>
+          <p>
+            The default sound uses a 16 Hz change in volume in the upper frequencies. A 2024 study
+            found that music with 16 Hz modulation helped performance on a sustained-attention task
+            among listeners who reported more attention difficulties. Steady’s own sound has yet to
+            be tested for that effect.
+          </p>
+          <p><a href="https://doi.org/10.1038/s42003-024-07026-3">Read the study</a></p>
+        </details>
+        <p>Audio runs on your device. No account required.</p>
       </footer>
     </main>
-
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

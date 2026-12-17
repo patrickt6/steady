@@ -95,13 +95,13 @@ If a browser has no `AudioWorklet`, the app falls back to a thirty second buffer
 
 ## Reverb
 
-The reverb impulse response is generated at runtime: exponentially decaying noise across two channels, about three and a half seconds long. It is a passable small room, and generating it means the repository contains no binary audio assets at all.
+The reverb impulse response is generated at runtime: exponentially decaying noise across two channels, about two seconds long. It is a passable small room, and generating it means the repository contains no binary audio assets at all.
 
 ## Levels and safety
 
 The volume slider maps to gain through a cube, not linearly. A linear map wastes the top half of the slider and crams everything useful into the bottom. Cubing it makes the whole travel useful.
 
-Two things sit between the mix and your ears. The master gain is capped at 0.7 linear, and after it a `DynamicsCompressor` runs as a hard limiter: threshold at -6 dB, ratio 20, no knee. It is a safety device rather than a tone control, and it is set so that no combination of sliders can produce something painful in headphones.
+Two things sit between the mix and your ears. The master gain is capped at 0.7 linear, and after it a `DynamicsCompressor` runs as a hard limiter: threshold at -6 dB, ratio 20, no knee. It controls digital peaks. Listening level also depends on the device and its volume setting.
 
 Every parameter change is a ramp rather than a step, because a step in a gain value is a click. Play fades in over about a second, stop fades out over about a second, and the session timer fades out rather than sounding an alarm. An alarm at the end of a focus block is a startle, and a startle costs more than the reminder is worth.
 

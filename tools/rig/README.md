@@ -49,3 +49,11 @@ is a human outcome to combine them against.
 
 `rate_verified` is the exception. It is a real pass or fail on a claim the app
 makes about itself, and it stands on its own.
+
+## Player regression check
+
+With the development server running, run `node tools/rig/check-player.mjs`.
+Pass a URL if the server uses a different port. The check renders a reference
+tone to measure the modulation sidebands and level match, then exercises the
+player. It uses Playwright's Chromium by default. Set `CHROMIUM_PATH` to use
+an installed Chrome or Chromium executable.

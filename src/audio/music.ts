@@ -107,7 +107,7 @@ export class MusicBed implements Layer<MusicSettings> {
     this.dry.gain.value = 0.7;
     this.wet.gain.value = 0.3;
 
-    this.reverb = createReverb(context, { seconds: 3.5, decay: 2.4 });
+    this.reverb = createReverb(context, { seconds: 2.1, decay: 3.2 });
 
     this.dry.connect(this.filter);
     this.wet.connect(this.reverb).connect(this.filter);
@@ -187,6 +187,7 @@ export class MusicBed implements Layer<MusicSettings> {
       this.timer = null;
     }
     this.stopVoices();
+    this.started = false;
   }
 
   /**
