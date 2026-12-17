@@ -130,7 +130,8 @@ export class ModulationStage {
     this.high.frequency.value = crossoverHz;
 
     this.gate = context.createGain();
-    this.gate.gain.value = 1;
+    // Audio-rate inputs are summed with the intrinsic gain.
+    this.gate.gain.value = 0;
 
     this.offset = context.createConstantSource();
     this.offset.offset.value = 1;
@@ -147,12 +148,15 @@ export class ModulationStage {
     this.input.connect(this.high).connect(this.gate).connect(this.output);
   }
 
-  set(depth: number, rateHz: number, at: number): void {
+  set(depth: number, rateHz: number, at: number, compareUnmodulated = false): void {
     const { offset, swing } = modulatorGains(depth);
+    // Match the upper band's steady RMS gain to one cycle of the sine gate.
+    // The bass and any separate noise layer keep their original gain.
+    const comparisonGain = Math.hypot(offset, swing / Math.SQRT2);
     // Ramp rather than step. A jump in the gate offset is a click.
     for (const [param, value] of [
-      [this.offset.offset, offset],
-      [this.swing.gain, swing],
+      [this.offset.offset, compareUnmodulated ? comparisonGain : offset],
+      [this.swing.gain, compareUnmodulated ? 0 : swing],
       [this.lfo.frequency, rateHz],
     ] as const) {
       param.cancelScheduledValues(at);

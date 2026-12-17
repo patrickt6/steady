@@ -12,7 +12,7 @@ export interface Preset {
  * Presets set every parameter at once. That is the whole point of them: nobody
  * who sat down to study wants to open a mixer first.
  *
- * "Deep work" is the default and it is the closest thing here to what the
+ * "Warm ambient" is the default and it is the closest thing here to what the
  * studies actually tested: an instrumental bed with amplitude modulation in the
  * beta range. Everything else is a variation for people who want one.
  *
@@ -23,27 +23,27 @@ export interface Preset {
 export const PRESETS: readonly Preset[] = [
   {
     id: 'deep-work',
-    name: 'Deep work',
-    blurb: 'Instrumental bed with beta-rate modulation. The closest to what the studies tested.',
+    name: 'Warm ambient',
+    blurb: 'Warm, slow-moving tones with a soft bass drone.',
     settings: {
       modulation: { enabled: true, rate: 16, depth: 0.6, crossover: 300 },
       music: {
         enabled: true,
-        level: 0.5,
+        level: 0.58,
         scale: 'pentatonic',
         root: 45,
-        density: 5,
-        tone: 1100,
-        space: 0.4,
+        density: 9,
+        tone: 1250,
+        space: 0.22,
         warmth: 0.7,
       },
-      noise: { enabled: true, color: 'pink', level: 0.35, tone: 6000 },
+      noise: { enabled: false, color: 'pink', level: 0.35, tone: 6000 },
     },
   },
   {
     id: 'reading',
-    name: 'Reading',
-    blurb: 'Gentler modulation and a duller bed, for tasks that involve words.',
+    name: 'Soft ambient',
+    blurb: 'Muted tones, a soft wash of brown noise, and lighter modulation.',
     settings: {
       modulation: { enabled: true, rate: 16, depth: 0.3, crossover: 400 },
       music: {
@@ -61,8 +61,8 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: 'low-stimulation',
-    name: 'Low stimulation',
-    blurb: 'Quiet, slow, barely modulated and nearly bare. For days when everything is too much.',
+    name: 'Minimal',
+    blurb: 'Sparse low tones with a subtle pulse and soft brown noise.',
     settings: {
       modulation: { enabled: true, rate: 10, depth: 0.15, crossover: 500 },
       music: {
@@ -80,8 +80,8 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: 'noise-only',
-    name: 'Noise only',
-    blurb: 'Plain pink noise. No music and no modulation.',
+    name: 'Pink noise',
+    blurb: 'A continuous layer of pink noise.',
     settings: {
       modulation: { enabled: false, rate: 16, depth: 0.5, crossover: 300 },
       music: {

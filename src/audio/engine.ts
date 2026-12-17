@@ -23,10 +23,8 @@ export interface EngineOptions {
  * studies modulated music, so that is what gets modulated here. Modulated noise
  * is a different thing that nobody in the reference list tested.
  *
- * The limiter is a DynamicsCompressor set very high and very hard. It is a
- * safety device rather than a tone control, and it is set so that no
- * combination of sliders can produce something painful in headphones. The
- * master gain is separately capped at SAFETY_CEILING.
+ * The compressor controls digital peaks. Listening level also depends on
+ * the device and its volume setting.
  */
 export class Engine {
   private context: AudioContext | null = null;
@@ -67,7 +65,7 @@ export class Engine {
    * Build the graph. Must be called from a user gesture: browsers will not let
    * an AudioContext start on its own, and quite rightly.
    */
-  async start(settings: Settings): Promise<void> {
+  async start(settings: Settings, compareUnmodulated = false): Promise<void> {
     if (this.playing) return;
 
     if (!this.context) {
@@ -110,7 +108,7 @@ export class Engine {
 
     this.modulation?.start();
     this.noise?.start();
-    this.apply(settings);
+    this.apply(settings, compareUnmodulated);
 
     if (this.master) {
       const now = this.context.currentTime;
@@ -133,15 +131,19 @@ export class Engine {
   }
 
   /** Push settings into a running graph. Safe to call before start. */
-  apply(settings: Settings): void {
+  apply(settings: Settings, compareUnmodulated = false): void {
     this.music?.update(settings.music, settings.master);
     this.noise?.update(settings.noise, settings.master);
 
+    this.applyModulation(settings.modulation, compareUnmodulated);
+  }
+
+  applyModulation(settings: Settings['modulation'], compareUnmodulated: boolean): void {
     if (this.modulation && this.context) {
       const now = this.context.currentTime;
-      const depth = settings.modulation.enabled ? settings.modulation.depth : 0;
-      this.modulation.set(depth, settings.modulation.rate, now);
-      this.modulation.setCrossover(settings.modulation.crossover, now);
+      const depth = settings.enabled ? settings.depth : 0;
+      this.modulation.set(depth, settings.rate, now, compareUnmodulated);
+      this.modulation.setCrossover(settings.crossover, now);
     }
   }
 

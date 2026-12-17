@@ -73,24 +73,22 @@ interface Palette {
 }
 
 /**
- * Warm stone tones, matching the anon-marketing design system's gray scale
- * (gray-50 through gray-900). Two sets, one per colour scheme, read once at
- * mount and again whenever the OS scheme changes, never per frame.
+ * Muted green palettes for the light and dark soundscapes.
  */
 const LIGHT_PALETTE: Palette = {
-  center: '#faf8f8',
-  mid: '#ebe8e4',
-  edge: '#a59f97',
-  blobA: '#f5f3f1',
-  blobB: '#d7d2cc',
+  center: '#f3faf7',
+  mid: '#cee2db',
+  edge: '#628779',
+  blobA: '#f4fcf8',
+  blobB: '#a7c5b9',
 };
 
 const DARK_PALETTE: Palette = {
-  center: '#59544f',
-  mid: '#292524',
-  edge: '#0c0a09',
-  blobA: '#44403b',
-  blobB: '#1c1917',
+  center: '#6d9a89',
+  mid: '#34574b',
+  edge: '#1d332d',
+  blobA: '#496f60',
+  blobB: '#28463d',
 };
 
 interface Blob {
@@ -108,8 +106,8 @@ function ensureStyles(): void {
   style.id = STYLE_ID;
   style.textContent = `
     .steady-orb-wrap {
-      width: clamp(180px, 60vw, 260px);
-      height: clamp(180px, 60vw, 260px);
+      width: var(--orb-diameter, 150px);
+      height: var(--orb-diameter, 150px);
       margin: 0 auto;
       border-radius: 50%;
       overflow: hidden;

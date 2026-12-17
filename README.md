@@ -23,7 +23,7 @@ The app needs no account, no install and no upload. It sends no network request 
 2. Press play.
 3. Select a different preset if you want a different sound.
 
-The app keeps the sliders in a panel with the title "Customize the sound". The panel is closed at the start, because most people do not open it.
+The modulation switch compares the same music with and without modulation. The unmodulated upper band uses the RMS gain of the modulated band as a level reference.
 
 The space bar starts and stops the sound. The app saves your settings in your browser. Your sound comes back the next time you press play. The app also works offline after your first visit.
 
@@ -44,21 +44,19 @@ The app splits the signal because modulation across the full band makes the bass
 
 The noise layer is separate. An AudioWorklet makes white, pink or brown noise on the audio thread. The noise joins at the master gain and skips the modulation stage. The studies modulated music, so the app modulates music only.
 
-The master gain is capped at 0.7. A limiter follows it, with a threshold of -6 dB and a ratio of 20. The limiter is a safety device, so no combination of sliders can make a painful level in headphones.
+The master gain is capped at 0.7. A limiter follows it, with a threshold of -6 dB and a ratio of 20. This controls digital peaks. Start low and adjust to a comfortable level on your device.
 
 There is more detail on each voice in [docs/how-it-works.md](docs/how-it-works.md).
 
-## The four layers
-
-You can turn off three of the four layers.
+## The audio components
 
 The music bed is generated while you listen. It has a bass drone, a sustained pad and single notes over the top. All three voices use one fixed scale for the whole session. The envelopes are long. There is no melody, no beat, no percussion and no vocals. The music bed is meant to be boring, and you should not notice it. The "Warmth" slider raises and lowers the drone and the pad together. At zero you hear the notes alone.
 
-The modulation stage multiplies the amplitude of the music bed. You set the rate, and the default rate is 16 Hz. The stage modulates only the content above about 300 Hz.
+The modulation stage multiplies the amplitude of the music bed. The default preset uses 16 Hz. The stage modulates only the content above about 300 Hz.
 
 The noise layer makes white, pink or brown noise. An AudioWorklet generates it on the audio thread, so it never glitches and never loops. The noise layer is in the app because people like it and because it has its own small evidence base. It is not what the modulation studies tested.
 
-The headphone check is optional and the app keeps it in a closed panel. It uses the method of Woods et al. 2017. The app plays three tones, and it plays one of them out of phase between the channels. You select the quietest tone. The task is easy over headphones. Over speakers the out of phase tone cancels in the air, so you select it by mistake.
+The source includes a headphone check. It uses the method of Woods et al. 2017. The app plays three tones, and it plays one of them out of phase between the channels. You select the quietest tone. The task is easy over headphones. Over speakers the out of phase tone cancels in the air, so you select it by mistake.
 
 There is more detail in [docs/how-it-works.md](docs/how-it-works.md).
 
